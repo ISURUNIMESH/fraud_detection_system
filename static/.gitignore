@@ -1,0 +1,48 @@
+#  Python cache files
+
+**pycache**/
+*.pyc
+*.pyo
+*.pyd
+
+#  Virtual environments
+
+venv/
+env/
+.venv/
+
+#  Flask files
+
+instance/
+.webassets-cache/
+
+#  Environment variables
+
+.env
+
+#  Generated files (DO NOT upload)
+
+report.pdf
+static/*.png
+static/*.jpg
+
+#  Data files (optional - remove if you want to share dataset)
+
+*.csv
+
+#  OS files
+
+.DS_Store
+Thumbs.db
+
+#  VS Code settings
+
+.vscode/
+
+#  Logs
+
+*.log
+
+#  Temporary files
+
+*.tmp

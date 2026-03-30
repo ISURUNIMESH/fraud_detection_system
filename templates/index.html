@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fraud Detection System</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<h1>💳 Fraud Detection System</h1>
+
+<form action="/predict" method="post">
+    <input name="amount" placeholder="Amount" required><br>
+    <input name="time" placeholder="Time" required><br>
+    <input name="location" placeholder="Location" required><br>
+    <input name="device" placeholder="Device" required><br>
+    <button type="submit">Predict</button>
+</form>
+
+<h2>{{ prediction_text }}</h2>
+
+<hr>
+
+<h2>📂 Upload CSV</h2>
+<form action="/upload" method="post" enctype="multipart/form-data">
+    <input type="file" name="file" required>
+    <button type="submit">Analyze</button>
+</form>
+
+{% if graph %}
+<h3>📊 Graphs</h3>
+<img src="/static/bar.png" width="250">
+<img src="/static/pie.png" width="250">
+<img src="/static/line.png" width="250">
+<img src="/static/hist.png" width="250">
+<img src="/static/scatter.png" width="250">
+{% endif %}
+
+<hr>
+
+<h3>📄 Download Report</h3>
+<a href="/download">Download PDF</a>
+
+<hr>
+
+<h3>🤖 Chatbot</h3>
+<input id="msg">
+<button onclick="sendMsg()">Send</button>
+<p id="reply"></p>
+
+<script>
+function sendMsg() {
+    fetch('/chat', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/x-www-form-urlencoded'},
+        body: 'message=' + document.getElementById("msg").value
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById("reply").innerText = data.reply;
+    });
+}
+</script>
+
+</body>
+</html>
